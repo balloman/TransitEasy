@@ -44,6 +44,13 @@ const Popup = () => {
 		if (status().kind !== "saving") setStatus({ kind: "idle" });
 	};
 
+	const buttonLabel = () => {
+		const kind = status().kind;
+		if (kind === "saving") return "Saving…";
+		if (kind === "saved") return "Saved";
+		return "Save";
+	};
+
 	const statusMessage = () => {
 		const s = status();
 		if (s.kind === "error") return s.message;
@@ -77,26 +84,23 @@ const Popup = () => {
 				}}
 				disabled={status().kind === "saving"}
 			>
-				<Switch fallback="Save">
-					<Match when={status().kind === "saving"}>
-						<span class="loading loading-spinner loading-sm" aria-hidden="true" />
-						Saving…
-					</Match>
-					<Match when={status().kind === "saved"}>
-						<svg
-							xmlns="http://www.w3.org/2000/svg"
-							class="size-4"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="3"
-							aria-hidden="true"
-						>
-							<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-						</svg>
-						Saved
-					</Match>
-				</Switch>
+				<Show when={status().kind === "saving"}>
+					<span class="loading loading-spinner loading-sm" aria-hidden="true" />
+				</Show>
+				<Show when={status().kind === "saved"}>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						class="size-4"
+						fill="none"
+						viewBox="0 0 24 24"
+						stroke="currentColor"
+						stroke-width="3"
+						aria-hidden="true"
+					>
+						<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+					</svg>
+				</Show>
+				{buttonLabel()}
 			</button>
 			<output
 				id="save-status"
