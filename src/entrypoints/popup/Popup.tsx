@@ -70,6 +70,7 @@ const Popup = () => {
 					classList={{ "input-error": status().kind === "error" }}
 					placeholder="Enter your work address"
 					value={address() ?? ""}
+					readOnly={status().kind === "saving"}
 					onInput={(e) => onInput(e.currentTarget.value)}
 					aria-describedby="save-status"
 				/>
@@ -111,6 +112,9 @@ const Popup = () => {
 				}}
 			>
 				{statusMessage()}
+				<Show when={status().kind === "saved"}>
+					<span class="sr-only">Work address saved.</span>
+				</Show>
 			</output>
 		</form>
 	);
