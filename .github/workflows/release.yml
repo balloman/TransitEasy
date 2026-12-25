@@ -29,17 +29,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
 
       - run: pnpm install --frozen-lockfile
       - id: changesets
-        uses: changesets/action@v2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2
         with:
           publish-script: pnpm changeset git-tag
           commit-message: "chore: release"
           pr-title: "chore: release"
 
-  app-store:
+  archive:
     needs: version
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
@@ -52,7 +52,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
 
       - run: pnpm install --frozen-lockfile
       - name: Build the extension
@@ -77,6 +77,31 @@ jobs:
           DEVELOPMENT_TEAM=
           CURRENT_PROJECT_VERSION="$((GITHUB_RUN_NUMBER + 3)).$GITHUB_RUN_ATTEMPT"
 
+      # tar keeps the file permissions and links that the signature depends on.
+      - run: tar -czf archive.tar.gz -C .output TransitEasy.xcarchive
+      - uses: actions/upload-artifact@v6
+        with:
+          name: xcarchive
+          path: archive.tar.gz
+          retention-days: 7
+
+  # Holds the App Store Connect key, so it must not run dependencies or third-party actions.
+  upload:
+    needs: archive
+    if: "!cancelled() && needs.archive.result == 'success'"
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: xcarchive
+
+      - run: mkdir -p .output && tar -xzf archive.tar.gz -C .output
       - name: Sign and upload to App Store Connect
         run: |
           key="$RUNNER_TEMP/AuthKey.p8"
