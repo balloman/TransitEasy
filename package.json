@@ -1,7 +1,7 @@
 {
 	"name": "transit-easy",
 	"displayName": "TransitEasy",
-	"version": "2.0.1",
+	"version": "2.0.2",
 	"private": "true",
 	"description": "See transit directions for listings on StreetEasy",
 	"license": "MIT",
