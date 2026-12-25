@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  # Uploads the current version again, for example after a failed upload.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # Opens or updates the "Version Packages" PR while there are changesets.
+  # Once that PR merges, tags the version and creates the GitHub release.
+  version:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: jdx/mise-action@v4
+
+      - run: pnpm install --frozen-lockfile
+      - id: changesets
+        uses: changesets/action@v2
+        with:
+          publish-script: pnpm changeset git-tag
+          commit-message: "chore: release"
+          pr-title: "chore: release"
+
+  app-store:
+    needs: version
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || needs.version.outputs.published == 'true')
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@v4
+
+      - run: pnpm install --frozen-lockfile
+      - name: Build the extension
+        run: |
+          : "${WXT_GOOGLE_MAPS_API_KEY:?secret is not set}"
+          pnpm run build:safari
+        env:
+          WXT_GOOGLE_MAPS_API_KEY: ${{ secrets.WXT_GOOGLE_MAPS_API_KEY }}
+
+      # Ad hoc signing records the sandbox entitlements in the archive without needing a
+      # certificate. The export below signs again for the App Store.
+      # Build numbers must keep increasing, and builds 1 to 3 were uploaded by hand.
+      - name: Archive the macOS app
+        run: >-
+          xcodebuild archive
+          -project safari/TransitEasy.xcodeproj
+          -scheme "TransitEasy (macOS)"
+          -destination "generic/platform=macOS"
+          -archivePath .output/TransitEasy.xcarchive
+          CODE_SIGN_STYLE=Manual
+          CODE_SIGN_IDENTITY=-
+          DEVELOPMENT_TEAM=
+          CURRENT_PROJECT_VERSION="$((GITHUB_RUN_NUMBER + 3)).$GITHUB_RUN_ATTEMPT"
+
+      - name: Sign and upload to App Store Connect
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$ASC_KEY_P8" > "$key")
+          xcodebuild -exportArchive \
+            -archivePath .output/TransitEasy.xcarchive \
+            -exportPath .output/export \
+            -exportOptionsPlist safari/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$key" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
