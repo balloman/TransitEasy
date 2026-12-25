@@ -1,0 +1,999 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		385314FB2FFEAB1A001CF755 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314FA2FFEAB1A001CF755 /* AppDelegate.swift */; };
+		385314FD2FFEAB1A001CF755 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314FC2FFEAB1A001CF755 /* SceneDelegate.swift */; };
+		385315002FFEAB1A001CF755 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 385314FE2FFEAB1A001CF755 /* LaunchScreen.storyboard */; };
+		385315032FFEAB1A001CF755 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 385315012FFEAB1A001CF755 /* Main.storyboard */; };
+		3853150C2FFEAB1A001CF755 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3853150B2FFEAB1A001CF755 /* AppDelegate.swift */; };
+		3853150F2FFEAB1A001CF755 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3853150D2FFEAB1A001CF755 /* Main.storyboard */; };
+		385315162FFEAB1A001CF755 /* TransitEasy Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 385315152FFEAB1A001CF755 /* TransitEasy Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		385315202FFEAB1A001CF755 /* TransitEasy Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3853151F2FFEAB1A001CF755 /* TransitEasy Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		385315252FFEAB1A001CF755 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 385314EA2FFEAB1A001CF755 /* Main.html */; };
+		385315262FFEAB1A001CF755 /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 385314EA2FFEAB1A001CF755 /* Main.html */; };
+		385315272FFEAB1A001CF755 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 385314EC2FFEAB1A001CF755 /* Icon.png */; };
+		385315282FFEAB1A001CF755 /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 385314EC2FFEAB1A001CF755 /* Icon.png */; };
+		385315292FFEAB1A001CF755 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 385314ED2FFEAB1A001CF755 /* Style.css */; };
+		3853152A2FFEAB1A001CF755 /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 385314ED2FFEAB1A001CF755 /* Style.css */; };
+		3853152B2FFEAB1A001CF755 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 385314EE2FFEAB1A001CF755 /* Script.js */; };
+		3853152C2FFEAB1A001CF755 /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 385314EE2FFEAB1A001CF755 /* Script.js */; };
+		3853152D2FFEAB1A001CF755 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314EF2FFEAB1A001CF755 /* ViewController.swift */; };
+		3853152E2FFEAB1A001CF755 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314EF2FFEAB1A001CF755 /* ViewController.swift */; };
+		3853152F2FFEAB1A001CF755 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 385314F02FFEAB1A001CF755 /* Assets.xcassets */; };
+		385315302FFEAB1A001CF755 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 385314F02FFEAB1A001CF755 /* Assets.xcassets */; };
+		385315312FFEAB1A001CF755 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314F22FFEAB1A001CF755 /* SafariWebExtensionHandler.swift */; };
+		385315322FFEAB1A001CF755 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385314F22FFEAB1A001CF755 /* SafariWebExtensionHandler.swift */; };
+		3853154A2FFEAB1A001CF755 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 385315442FFEAB1A001CF755 /* popup.html */; };
+		3853154B2FFEAB1A001CF755 /* chunks in Resources */ = {isa = PBXBuildFile; fileRef = 385315452FFEAB1A001CF755 /* chunks */; };
+		3853154C2FFEAB1A001CF755 /* content-scripts in Resources */ = {isa = PBXBuildFile; fileRef = 385315462FFEAB1A001CF755 /* content-scripts */; };
+		3853154D2FFEAB1A001CF755 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 385315472FFEAB1A001CF755 /* icons */; };
+		3853154E2FFEAB1A001CF755 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 385315482FFEAB1A001CF755 /* manifest.json */; };
+		3853154F2FFEAB1A001CF755 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 385315492FFEAB1A001CF755 /* assets */; };
+		385315502FFEAB1A001CF755 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 385315442FFEAB1A001CF755 /* popup.html */; };
+		385315512FFEAB1A001CF755 /* chunks in Resources */ = {isa = PBXBuildFile; fileRef = 385315452FFEAB1A001CF755 /* chunks */; };
+		385315522FFEAB1A001CF755 /* content-scripts in Resources */ = {isa = PBXBuildFile; fileRef = 385315462FFEAB1A001CF755 /* content-scripts */; };
+		385315532FFEAB1A001CF755 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 385315472FFEAB1A001CF755 /* icons */; };
+		385315542FFEAB1A001CF755 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 385315482FFEAB1A001CF755 /* manifest.json */; };
+		385315552FFEAB1A001CF755 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 385315492FFEAB1A001CF755 /* assets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		385315172FFEAB1A001CF755 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 385314E42FFEAB1A001CF755 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 385315142FFEAB1A001CF755;
+			remoteInfo = "TransitEasy Extension (iOS)";
+		};
+		385315212FFEAB1A001CF755 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 385314E42FFEAB1A001CF755 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3853151E2FFEAB1A001CF755;
+			remoteInfo = "TransitEasy Extension (macOS)";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		385315382FFEAB1A001CF755 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				385315162FFEAB1A001CF755 /* TransitEasy Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3853153F2FFEAB1A001CF755 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 8;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				385315202FFEAB1A001CF755 /* TransitEasy Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		385314EB2FFEAB1A001CF755 /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		385314EC2FFEAB1A001CF755 /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		385314ED2FFEAB1A001CF755 /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		385314EE2FFEAB1A001CF755 /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		385314EF2FFEAB1A001CF755 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		385314F02FFEAB1A001CF755 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		385314F22FFEAB1A001CF755 /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		385314F72FFEAB1A001CF755 /* TransitEasy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TransitEasy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		385314FA2FFEAB1A001CF755 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		385314FC2FFEAB1A001CF755 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		385314FF2FFEAB1A001CF755 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		385315022FFEAB1A001CF755 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		385315042FFEAB1A001CF755 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		385315092FFEAB1A001CF755 /* TransitEasy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TransitEasy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3853150B2FFEAB1A001CF755 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3853150E2FFEAB1A001CF755 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		385315102FFEAB1A001CF755 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		385315152FFEAB1A001CF755 /* TransitEasy Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TransitEasy Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3853151A2FFEAB1A001CF755 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3853151F2FFEAB1A001CF755 /* TransitEasy Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "TransitEasy Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		385315242FFEAB1A001CF755 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		385315442FFEAB1A001CF755 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = "../../.output/safari-mv2/popup.html"; sourceTree = "<group>"; };
+		385315452FFEAB1A001CF755 /* chunks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = chunks; path = "../../.output/safari-mv2/chunks"; sourceTree = "<group>"; };
+		385315462FFEAB1A001CF755 /* content-scripts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "content-scripts"; path = "../../.output/safari-mv2/content-scripts"; sourceTree = "<group>"; };
+		385315472FFEAB1A001CF755 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = "../../.output/safari-mv2/icons"; sourceTree = "<group>"; };
+		385315482FFEAB1A001CF755 /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = "../../.output/safari-mv2/manifest.json"; sourceTree = "<group>"; };
+		385315492FFEAB1A001CF755 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = "../../.output/safari-mv2/assets"; sourceTree = "<group>"; };
+		385315602FFEAB1A001CF755 /* safari-version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = "safari-version.xcconfig"; path = "../.output/safari-version.xcconfig"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		385314F42FFEAB1A001CF755 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315062FFEAB1A001CF755 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315122FFEAB1A001CF755 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3853151C2FFEAB1A001CF755 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		385314E32FFEAB1A001CF755 = {
+			isa = PBXGroup;
+			children = (
+				385314E82FFEAB1A001CF755 /* Shared (App) */,
+				385314F12FFEAB1A001CF755 /* Shared (Extension) */,
+				385314F92FFEAB1A001CF755 /* iOS (App) */,
+				3853150A2FFEAB1A001CF755 /* macOS (App) */,
+				385315192FFEAB1A001CF755 /* iOS (Extension) */,
+				385315232FFEAB1A001CF755 /* macOS (Extension) */,
+				385315602FFEAB1A001CF755 /* safari-version.xcconfig */,
+				385314F82FFEAB1A001CF755 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		385314E82FFEAB1A001CF755 /* Shared (App) */ = {
+			isa = PBXGroup;
+			children = (
+				385314EF2FFEAB1A001CF755 /* ViewController.swift */,
+				385314F02FFEAB1A001CF755 /* Assets.xcassets */,
+				385314E92FFEAB1A001CF755 /* Resources */,
+			);
+			path = "Shared (App)";
+			sourceTree = "<group>";
+		};
+		385314E92FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				385314EA2FFEAB1A001CF755 /* Main.html */,
+				385314EC2FFEAB1A001CF755 /* Icon.png */,
+				385314ED2FFEAB1A001CF755 /* Style.css */,
+				385314EE2FFEAB1A001CF755 /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		385314F12FFEAB1A001CF755 /* Shared (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				385315432FFEAB1A001CF755 /* Resources */,
+				385314F22FFEAB1A001CF755 /* SafariWebExtensionHandler.swift */,
+			);
+			path = "Shared (Extension)";
+			sourceTree = "<group>";
+		};
+		385314F82FFEAB1A001CF755 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				385314F72FFEAB1A001CF755 /* TransitEasy.app */,
+				385315092FFEAB1A001CF755 /* TransitEasy.app */,
+				385315152FFEAB1A001CF755 /* TransitEasy Extension.appex */,
+				3853151F2FFEAB1A001CF755 /* TransitEasy Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		385314F92FFEAB1A001CF755 /* iOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				385314FA2FFEAB1A001CF755 /* AppDelegate.swift */,
+				385314FC2FFEAB1A001CF755 /* SceneDelegate.swift */,
+				385314FE2FFEAB1A001CF755 /* LaunchScreen.storyboard */,
+				385315012FFEAB1A001CF755 /* Main.storyboard */,
+				385315042FFEAB1A001CF755 /* Info.plist */,
+			);
+			path = "iOS (App)";
+			sourceTree = "<group>";
+		};
+		3853150A2FFEAB1A001CF755 /* macOS (App) */ = {
+			isa = PBXGroup;
+			children = (
+				3853150B2FFEAB1A001CF755 /* AppDelegate.swift */,
+				3853150D2FFEAB1A001CF755 /* Main.storyboard */,
+				385315102FFEAB1A001CF755 /* Info.plist */,
+			);
+			path = "macOS (App)";
+			sourceTree = "<group>";
+		};
+		385315192FFEAB1A001CF755 /* iOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				3853151A2FFEAB1A001CF755 /* Info.plist */,
+			);
+			path = "iOS (Extension)";
+			sourceTree = "<group>";
+		};
+		385315232FFEAB1A001CF755 /* macOS (Extension) */ = {
+			isa = PBXGroup;
+			children = (
+				385315242FFEAB1A001CF755 /* Info.plist */,
+			);
+			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		385315432FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				385315442FFEAB1A001CF755 /* popup.html */,
+				385315452FFEAB1A001CF755 /* chunks */,
+				385315462FFEAB1A001CF755 /* content-scripts */,
+				385315472FFEAB1A001CF755 /* icons */,
+				385315482FFEAB1A001CF755 /* manifest.json */,
+				385315492FFEAB1A001CF755 /* assets */,
+			);
+			name = Resources;
+			path = "Shared (Extension)";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		385314F62FFEAB1A001CF755 /* TransitEasy (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 385315392FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy (iOS)" */;
+			buildPhases = (
+				385314F32FFEAB1A001CF755 /* Sources */,
+				385314F42FFEAB1A001CF755 /* Frameworks */,
+				385314F52FFEAB1A001CF755 /* Resources */,
+				385315382FFEAB1A001CF755 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				385315182FFEAB1A001CF755 /* PBXTargetDependency */,
+			);
+			name = "TransitEasy (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "TransitEasy (iOS)";
+			productReference = 385314F72FFEAB1A001CF755 /* TransitEasy.app */;
+			productType = "com.apple.product-type.application";
+		};
+		385315082FFEAB1A001CF755 /* TransitEasy (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 385315402FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy (macOS)" */;
+			buildPhases = (
+				385315052FFEAB1A001CF755 /* Sources */,
+				385315062FFEAB1A001CF755 /* Frameworks */,
+				385315072FFEAB1A001CF755 /* Resources */,
+				3853153F2FFEAB1A001CF755 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				385315222FFEAB1A001CF755 /* PBXTargetDependency */,
+			);
+			name = "TransitEasy (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "TransitEasy (macOS)";
+			productReference = 385315092FFEAB1A001CF755 /* TransitEasy.app */;
+			productType = "com.apple.product-type.application";
+		};
+		385315142FFEAB1A001CF755 /* TransitEasy Extension (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 385315352FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy Extension (iOS)" */;
+			buildPhases = (
+				385315112FFEAB1A001CF755 /* Sources */,
+				385315122FFEAB1A001CF755 /* Frameworks */,
+				385315132FFEAB1A001CF755 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TransitEasy Extension (iOS)";
+			packageProductDependencies = (
+			);
+			productName = "TransitEasy Extension (iOS)";
+			productReference = 385315152FFEAB1A001CF755 /* TransitEasy Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3853151E2FFEAB1A001CF755 /* TransitEasy Extension (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3853153C2FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy Extension (macOS)" */;
+			buildPhases = (
+				3853151B2FFEAB1A001CF755 /* Sources */,
+				3853151C2FFEAB1A001CF755 /* Frameworks */,
+				3853151D2FFEAB1A001CF755 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "TransitEasy Extension (macOS)";
+			packageProductDependencies = (
+			);
+			productName = "TransitEasy Extension (macOS)";
+			productReference = 3853151F2FFEAB1A001CF755 /* TransitEasy Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		385314E42FFEAB1A001CF755 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					385314F62FFEAB1A001CF755 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					385315082FFEAB1A001CF755 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					385315142FFEAB1A001CF755 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					3853151E2FFEAB1A001CF755 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = 385314E72FFEAB1A001CF755 /* Build configuration list for PBXProject "TransitEasy" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 385314E32FFEAB1A001CF755;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 385314F82FFEAB1A001CF755 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				385314F62FFEAB1A001CF755 /* TransitEasy (iOS) */,
+				385315082FFEAB1A001CF755 /* TransitEasy (macOS) */,
+				385315142FFEAB1A001CF755 /* TransitEasy Extension (iOS) */,
+				3853151E2FFEAB1A001CF755 /* TransitEasy Extension (macOS) */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		385314F52FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385315272FFEAB1A001CF755 /* Icon.png in Resources */,
+				385315002FFEAB1A001CF755 /* LaunchScreen.storyboard in Resources */,
+				385315252FFEAB1A001CF755 /* Main.html in Resources */,
+				3853152B2FFEAB1A001CF755 /* Script.js in Resources */,
+				3853152F2FFEAB1A001CF755 /* Assets.xcassets in Resources */,
+				385315032FFEAB1A001CF755 /* Main.storyboard in Resources */,
+				385315292FFEAB1A001CF755 /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315072FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385315282FFEAB1A001CF755 /* Icon.png in Resources */,
+				3853152A2FFEAB1A001CF755 /* Style.css in Resources */,
+				3853150F2FFEAB1A001CF755 /* Main.storyboard in Resources */,
+				3853152C2FFEAB1A001CF755 /* Script.js in Resources */,
+				385315302FFEAB1A001CF755 /* Assets.xcassets in Resources */,
+				385315262FFEAB1A001CF755 /* Main.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315132FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385315512FFEAB1A001CF755 /* chunks in Resources */,
+				385315532FFEAB1A001CF755 /* icons in Resources */,
+				385315542FFEAB1A001CF755 /* manifest.json in Resources */,
+				385315552FFEAB1A001CF755 /* assets in Resources */,
+				385315522FFEAB1A001CF755 /* content-scripts in Resources */,
+				385315502FFEAB1A001CF755 /* popup.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3853151D2FFEAB1A001CF755 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3853154B2FFEAB1A001CF755 /* chunks in Resources */,
+				3853154D2FFEAB1A001CF755 /* icons in Resources */,
+				3853154E2FFEAB1A001CF755 /* manifest.json in Resources */,
+				3853154F2FFEAB1A001CF755 /* assets in Resources */,
+				3853154C2FFEAB1A001CF755 /* content-scripts in Resources */,
+				3853154A2FFEAB1A001CF755 /* popup.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		385314F32FFEAB1A001CF755 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3853152D2FFEAB1A001CF755 /* ViewController.swift in Sources */,
+				385314FB2FFEAB1A001CF755 /* AppDelegate.swift in Sources */,
+				385314FD2FFEAB1A001CF755 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315052FFEAB1A001CF755 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3853152E2FFEAB1A001CF755 /* ViewController.swift in Sources */,
+				3853150C2FFEAB1A001CF755 /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		385315112FFEAB1A001CF755 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385315312FFEAB1A001CF755 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3853151B2FFEAB1A001CF755 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				385315322FFEAB1A001CF755 /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		385315182FFEAB1A001CF755 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 385315142FFEAB1A001CF755 /* TransitEasy Extension (iOS) */;
+			targetProxy = 385315172FFEAB1A001CF755 /* PBXContainerItemProxy */;
+		};
+		385315222FFEAB1A001CF755 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3853151E2FFEAB1A001CF755 /* TransitEasy Extension (macOS) */;
+			targetProxy = 385315212FFEAB1A001CF755 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		385314EA2FFEAB1A001CF755 /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				385314EB2FFEAB1A001CF755 /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		385314FE2FFEAB1A001CF755 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				385314FF2FFEAB1A001CF755 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		385315012FFEAB1A001CF755 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				385315022FFEAB1A001CF755 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		3853150D2FFEAB1A001CF755 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3853150E2FFEAB1A001CF755 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		385315332FFEAB1A001CF755 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 385315602FFEAB1A001CF755 /* safari-version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		385315342FFEAB1A001CF755 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 385315602FFEAB1A001CF755 /* safari-version.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		385315362FFEAB1A001CF755 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TransitEasy Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy.Extension;
+				PRODUCT_NAME = "TransitEasy Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		385315372FFEAB1A001CF755 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TransitEasy Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy.Extension;
+				PRODUCT_NAME = "TransitEasy Extension";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3853153A2FFEAB1A001CF755 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TransitEasy;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy;
+				PRODUCT_NAME = TransitEasy;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3853153B2FFEAB1A001CF755 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TransitEasy;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy;
+				PRODUCT_NAME = TransitEasy;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3853153D2FFEAB1A001CF755 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TransitEasy Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy.Extension;
+				PRODUCT_NAME = "TransitEasy Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3853153E2FFEAB1A001CF755 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Extension)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "TransitEasy Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy.Extension;
+				PRODUCT_NAME = "TransitEasy Extension";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		385315412FFEAB1A001CF755 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TransitEasy;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy;
+				PRODUCT_NAME = TransitEasy;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		385315422FFEAB1A001CF755 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = DSW529HKR8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (App)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = TransitEasy;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.balloman.TransitEasy;
+				PRODUCT_NAME = TransitEasy;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		385314E72FFEAB1A001CF755 /* Build configuration list for PBXProject "TransitEasy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				385315332FFEAB1A001CF755 /* Debug */,
+				385315342FFEAB1A001CF755 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		385315352FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy Extension (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				385315362FFEAB1A001CF755 /* Debug */,
+				385315372FFEAB1A001CF755 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		385315392FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3853153A2FFEAB1A001CF755 /* Debug */,
+				3853153B2FFEAB1A001CF755 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3853153C2FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy Extension (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3853153D2FFEAB1A001CF755 /* Debug */,
+				3853153E2FFEAB1A001CF755 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		385315402FFEAB1A001CF755 /* Build configuration list for PBXNativeTarget "TransitEasy (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				385315412FFEAB1A001CF755 /* Debug */,
+				385315422FFEAB1A001CF755 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 385314E42FFEAB1A001CF755 /* Project object */;
+}

@@ -22,10 +22,24 @@ TransitEasy is a Chrome extension that shows transit directions for StreetEasy l
 
 The extension will rebuild automatically while `pnpm dev` is running. Use `pnpm build` for a one-off production build.
 
-Available scripts:
+## Safari
+
+The Safari app lives in `safari/`, an Xcode project that wraps the extension built into `.output/safari-mv2`. Building it requires a Mac with Xcode.
+
+1. Build the extension:
+   `pnpm build:safari`
+2. Open the Xcode project:
+   `pnpm open:safari`
+3. Select the `TransitEasy (macOS)` scheme and choose Product > Archive. A plain Run or Build leaves the extension out of the app.
+
+Run `pnpm build:safari` before every archive. It also passes the version from `package.json` to Xcode, so don't set the version there.
+
+## Scripts
 
 - `pnpm dev` - start the WXT dev server
 - `pnpm build` - create a production build
+- `pnpm build:safari` - build the extension for the Safari app
+- `pnpm open:safari` - open the Safari app in Xcode
 - `pnpm zip` - package the extension
 - `pnpm lint` - run oxlint
 - `pnpm lint:fix` - fix lint issues
