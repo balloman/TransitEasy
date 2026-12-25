@@ -1,6 +1,6 @@
 # TransitEasy
 
-TransitEasy is a Chrome extension that shows transit directions for StreetEasy listings.
+TransitEasy is a Chrome and Safari extension that shows transit directions for StreetEasy listings.
 
 ## Features
 
@@ -10,6 +10,8 @@ TransitEasy is a Chrome extension that shows transit directions for StreetEasy l
 
 ## Development
 
+You need Node and pnpm. The versions are in `mise.toml`, so `mise install` sets up both.
+
 1. Install dependencies:
    `pnpm install`
 2. Create your local environment file:
@@ -18,9 +20,9 @@ TransitEasy is a Chrome extension that shows transit directions for StreetEasy l
 4. Start the watch build:
    `pnpm dev`
 5. In Chrome, open `chrome://extensions`, enable Developer mode, and click Load unpacked.
-6. Select the `.output` folder in this repository.
+6. Select the `.output/chrome-mv3-dev` folder in this repository.
 
-The extension will rebuild automatically while `pnpm dev` is running. Use `pnpm build` for a one-off production build.
+The extension will rebuild automatically while `pnpm dev` is running. Use `pnpm build` for a one-off production build in `.output/chrome-mv3`.
 
 ## Safari
 
@@ -36,8 +38,15 @@ Run `pnpm build:safari` before every archive. It also passes the version from `p
 
 ## Releasing
 
-1. Run `pnpm changeset` in each PR that users should hear about, and commit the file it creates.
-2. When you are ready to release, merge the `chore: release` PR that GitHub Actions keeps up to date.
+Every PR needs a changeset, which is a small file in `.changeset/` that sets the version bump and release note:
+
+- If users will notice the change, run `pnpm changeset`, choose the bump and describe the change for them.
+- If they won't (docs, CI, refactors), run `pnpm changeset add --empty`.
+
+Commit the file with your change. To release:
+
+1. Merge your PRs into `main`.
+2. Merge the `chore: release` PR that GitHub Actions keeps up to date.
 3. GitHub Actions tags the version, creates the GitHub release and uploads the macOS app to App Store Connect.
 4. In App Store Connect, select the new build and submit it for review.
 
@@ -49,6 +58,7 @@ If an upload fails, run the Release workflow by hand to upload the current versi
 - `pnpm build` - create a production build
 - `pnpm build:safari` - build the extension for the Safari app
 - `pnpm open:safari` - open the Safari app in Xcode
+- `pnpm changeset` - add a changeset to your PR
 - `pnpm zip` - package the extension
 - `pnpm lint` - run oxlint
 - `pnpm lint:fix` - fix lint issues
@@ -69,3 +79,4 @@ If an upload fails, run the Release workflow by hand to upload the current versi
 - Tailwind CSS
 - daisyUI
 - Google Maps Embed API
+- Changesets
