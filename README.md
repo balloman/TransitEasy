@@ -34,6 +34,15 @@ The Safari app lives in `safari/`, an Xcode project that wraps the extension bui
 
 Run `pnpm build:safari` before every archive. It also passes the version from `package.json` to Xcode, so don't set the version there.
 
+## Releasing
+
+1. Run `pnpm changeset` in each PR that users should hear about, and commit the file it creates.
+2. When you are ready to release, merge the `chore: release` PR that GitHub Actions keeps up to date.
+3. GitHub Actions tags the version, creates the GitHub release and uploads the macOS app to App Store Connect.
+4. In App Store Connect, select the new build and submit it for review.
+
+If an upload fails, run the Release workflow by hand to upload the current version again.
+
 ## Scripts
 
 - `pnpm dev` - start the WXT dev server
