@@ -31,3 +31,25 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
+
+  safari:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@v4
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build:safari
+      - name: Archive the macOS app without signing
+        run: >-
+          xcodebuild archive
+          -project safari/TransitEasy.xcodeproj
+          -scheme "TransitEasy (macOS)"
+          -destination "generic/platform=macOS"
+          -archivePath .output/TransitEasy.xcarchive
+          CODE_SIGNING_ALLOWED=NO
+      - name: Check the extension is in the app
+        run: test -f ".output/TransitEasy.xcarchive/Products/Applications/TransitEasy.app/Contents/PlugIns/TransitEasy Extension.appex/Contents/Resources/manifest.json"
