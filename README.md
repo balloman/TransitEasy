@@ -47,11 +47,10 @@ Commit the file with your change. To release:
 
 1. Merge your PRs into `main`.
 2. Merge the `chore: release` PR that GitHub Actions keeps up to date.
-3. GitHub Actions tags the version, creates the GitHub release, and uploads the extension to App Store Connect and the Chrome Web Store.
+3. GitHub Actions tags the version, creates the GitHub release and uploads the macOS app to App Store Connect.
 4. In App Store Connect, select the new build and submit it for review.
-5. In the Chrome Developer Dashboard, open TransitEasy and submit the new draft for review.
 
-If an upload fails, run the Release workflow by hand and choose the store to upload the current version to. Chrome only accepts each version once.
+If an upload fails, run the Release workflow by hand to upload the current version again.
 
 ## Build caching
 
