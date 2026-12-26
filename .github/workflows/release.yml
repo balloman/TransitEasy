@@ -3,14 +3,8 @@ name: Release
 on:
   push:
     branches: [main]
-  # Uploads the current version to one store, for example after a failed upload.
+  # Uploads the current version again, for example after a failed upload.
   workflow_dispatch:
-    inputs:
-      store:
-        description: Store to upload to
-        type: choice
-        options: [safari, chrome]
-        required: true
 
 permissions: {}
 
@@ -49,7 +43,7 @@ jobs:
     needs: version
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      (inputs.store == 'safari' || needs.version.outputs.published == 'true')
+      (github.event_name == 'workflow_dispatch' || needs.version.outputs.published == 'true')
     runs-on: macos-26
     permissions:
       contents: read
@@ -125,112 +119,3 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-
-  chrome-zip:
-    needs: version
-    if: >-
-      !cancelled() && github.ref == 'refs/heads/main' &&
-      (inputs.store == 'chrome' || needs.version.outputs.published == 'true')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    outputs:
-      tag: ${{ steps.tag.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-
-      # main can be ahead of the last release when this is run by hand.
-      - name: Check out the released version
-        id: tag
-        run: |
-          tag="v$(jq -r .version package.json)"
-          git fetch --depth 1 origin "refs/tags/$tag"
-          git checkout FETCH_HEAD
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4
-
-      - run: pnpm install --frozen-lockfile
-      - name: Build the extension
-        run: |
-          : "${WXT_GOOGLE_MAPS_API_KEY:?secret is not set}"
-          pnpm run zip
-        env:
-          WXT_GOOGLE_MAPS_API_KEY: ${{ secrets.WXT_GOOGLE_MAPS_API_KEY }}
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: chrome-zip
-          path: .output/*-chrome.zip
-          if-no-files-found: error
-          retention-days: 7
-
-  chrome-release-asset:
-    needs: chrome-zip
-    if: "!cancelled() && needs.chrome-zip.result == 'success'"
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: chrome-zip
-
-      - run: gh release upload "$TAG" ./*-chrome.zip --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ needs.chrome-zip.outputs.tag }}
-
-  # Can upload to the Chrome Web Store, so it must not run dependencies or third-party actions.
-  chrome-upload:
-    needs: chrome-zip
-    if: "!cancelled() && needs.chrome-zip.result == 'success'"
-    runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v7
-        with:
-          name: chrome-zip
-
-      # Swaps this run's GitHub identity for a short-lived Google token. Google only accepts
-      # runs from this repository's main branch.
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
-        with:
-          workload_identity_provider: projects/305745353335/locations/global/workloadIdentityPools/github/providers/transiteasy
-          service_account: chrome-publisher@transit-easy.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
-          create_credentials_file: false
-
-      - name: Upload to the Chrome Web Store
-        run: |
-          api() {
-            curl --silent --show-error --fail-with-body --max-time 120 \
-              --header "Authorization: Bearer $ACCESS_TOKEN" "$@"
-          }
-
-          response="$(api --request POST --header "Content-Type: application/zip" \
-            --data-binary @"$(echo ./*-chrome.zip)" "$API_URL/upload/v2/$ITEM:upload")" ||
-            { echo "$response"; exit 1; }
-          echo "$response"
-          state="$(jq -r .uploadState <<< "$response")"
-
-          for _ in $(seq 30); do
-            [ "$state" = IN_PROGRESS ] || break
-            sleep "$POLL_SECONDS"
-            response="$(api "$API_URL/v2/$ITEM:fetchStatus")" || { echo "$response"; exit 1; }
-            state="$(jq -r .lastAsyncUploadState <<< "$response")"
-          done
-
-          echo "Upload state: $state"
-          [ "$state" = SUCCEEDED ]
-        env:
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-          API_URL: https://chromewebstore.googleapis.com
-          ITEM: publishers/e95fe49e-699e-4f3d-a181-00590a082ce4/items/bfdlbppbnchhfkhgjindfmfllflhpima
-          POLL_SECONDS: 10
