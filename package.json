@@ -10,6 +10,7 @@
 		"dev": "wxt",
 		"build": "wxt build",
 		"build:safari": "wxt build -b safari && node scripts/write-safari-version.ts",
+		"check:safari": "xcodebuild archive -project safari/TransitEasy.xcodeproj -scheme \"TransitEasy (macOS)\" -destination \"generic/platform=macOS\" -archivePath .output/TransitEasy.xcarchive CODE_SIGNING_ALLOWED=NO && test -f \".output/TransitEasy.xcarchive/Products/Applications/TransitEasy.app/Contents/PlugIns/TransitEasy Extension.appex/Contents/Resources/manifest.json\"",
 		"open:safari": "open safari/TransitEasy.xcodeproj",
 		"zip": "wxt zip",
 		"lint": "oxlint",
@@ -31,7 +32,15 @@
 		"oxfmt": "^0.57.0",
 		"oxlint": "^1.72.0",
 		"tailwindcss": "^4.3.0",
+		"turbo": "^2.11.17",
 		"typescript": "6.0.3",
 		"wxt": "^0.20.26"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^11.0.0",
+			"onFail": "ignore"
+		}
 	}
 }

@@ -1,0 +1,40 @@
+{
+	"$schema": "./node_modules/turbo/schema.json",
+	"globalDependencies": ["mise.toml"],
+	"tasks": {
+		"build": {
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				".env*",
+				"!**/*.md",
+				"!.changeset/**",
+				"!.github/**",
+				"!safari/**"
+			],
+			"env": ["WXT_*", "VITE_*"],
+			"outputs": [".output/chrome-mv3/**"]
+		},
+		"build:safari": {
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				".env*",
+				"!**/*.md",
+				"!.changeset/**",
+				"!.github/**",
+				"!safari/**"
+			],
+			"env": ["WXT_*", "VITE_*"],
+			"outputs": [".output/safari-mv2/**", ".output/safari-version.xcconfig"]
+		},
+		// Only checks that the app builds, so a cache hit does not restore the archive.
+		"check:safari": {
+			"dependsOn": ["build:safari"],
+			"inputs": ["safari/**", "!safari/ExportOptions.plist", "!**/xcuserdata/**", "!**/.DS_Store"],
+			// CI sets XCODE_VERSION so that a new Xcode rebuilds the app.
+			"env": ["DEVELOPER_DIR", "XCODE_VERSION"],
+			"outputs": []
+		},
+		"lint": {},
+		"format:check": {}
+	}
+}

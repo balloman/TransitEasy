@@ -54,14 +54,14 @@ jobs:
       - uses: jdx/mise-action@v4
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build:safari
-      - name: Archive the macOS app without signing
-        run: >-
-          xcodebuild archive
-          -project safari/TransitEasy.xcodeproj
-          -scheme "TransitEasy (macOS)"
-          -destination "generic/platform=macOS"
-          -archivePath .output/TransitEasy.xcarchive
-          CODE_SIGNING_ALLOWED=NO
-      - name: Check the extension is in the app
-        run: test -f ".output/TransitEasy.xcarchive/Products/Applications/TransitEasy.app/Contents/PlugIns/TransitEasy Extension.appex/Contents/Resources/manifest.json"
+      # A PR's cache is only visible to that PR, while main's is visible to every PR.
+      # The release workflow builds without Turborepo, so it never reuses these results.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-safari-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: turbo-safari-${{ runner.os }}-
+      - name: Add the Xcode version to the cache key
+        run: echo "XCODE_VERSION=$(xcodebuild -version | paste -sd ' ' -)" >> "$GITHUB_ENV"
+      - name: Check that the macOS app builds
+        run: pnpm turbo run check:safari
