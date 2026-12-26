@@ -164,6 +164,8 @@ jobs:
         with:
           name: chrome-zip
           path: .output/*-chrome.zip
+          # .output counts as a hidden folder, which is skipped by default.
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
 
