@@ -54,9 +54,10 @@ If an upload fails, run the Release workflow by hand to upload the current versi
 
 ## Build caching
 
-[Turborepo](https://turborepo.dev) can skip a build when nothing it depends on has changed. Put `turbo run` before the script name to use it, such as `pnpm turbo run build:safari`. It works for `build`, `build:safari`, `check:safari`, `lint` and `format:check`, which are set up in `turbo.json`.
+[Turborepo](https://turborepo.dev) can skip a build when nothing it depends on has changed. Put `turbo run` before the script name to use it, such as `pnpm turbo run build:safari`. It works for `build`, `build:safari`, `lint` and `format:check`, which are set up in `turbo.json`.
 
 - CI uses it to skip the Safari app build.
+- Run `pnpm check:safari` without `turbo run`. Only CI tells Turborepo the Xcode version, so a cached local result could miss an Xcode update.
 - Plain `pnpm build` and `pnpm build:safari` always build. Releases use these, so they never contain a cached build.
 - If a build starts to depend on a new environment variable or a file outside the repository, add it to `turbo.json`. Otherwise Turborepo can reuse an outdated build.
 
