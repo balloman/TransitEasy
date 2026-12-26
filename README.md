@@ -52,11 +52,20 @@ Commit the file with your change. To release:
 
 If an upload fails, run the Release workflow by hand to upload the current version again.
 
+## Build caching
+
+[Turborepo](https://turborepo.dev) can skip a build when nothing it depends on has changed. Put `turbo run` before the script name to use it, such as `pnpm turbo run build:safari`. It works for `build`, `build:safari`, `check:safari`, `lint` and `format:check`, which are set up in `turbo.json`.
+
+- CI uses it to skip the Safari app build.
+- Plain `pnpm build` and `pnpm build:safari` always build. Releases use these, so they never contain a cached build.
+- If a build starts to depend on a new environment variable or a file outside the repository, add it to `turbo.json`. Otherwise Turborepo can reuse an outdated build.
+
 ## Scripts
 
 - `pnpm dev` - start the WXT dev server
 - `pnpm build` - create a production build
 - `pnpm build:safari` - build the extension for the Safari app
+- `pnpm check:safari` - check that the macOS app builds, after `pnpm build:safari`
 - `pnpm open:safari` - open the Safari app in Xcode
 - `pnpm changeset` - add a changeset to your PR
 - `pnpm zip` - package the extension
